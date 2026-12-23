@@ -18,10 +18,23 @@ function go(p, scrollTo) {
     e.classList.toggle('on', e.id === 'pg-' + p);
   });
 
-  // Menu mein jo page khula hai use narangi karo
-  document.querySelectorAll('nav a.l').forEach(function (a) {
-    a.classList.toggle('act', a.dataset.p === p);
-  });
+ // Menu mein jo page khula hai use narangi karo
+
+var servicePages = [
+  'gate-grill',
+  'tent-decoration',
+  'tractor-agri',
+  'construction-centering',
+  'diesel-pump'
+];
+
+var activePage = servicePages.includes(p)
+  ? 'services'
+  : p;
+
+document.querySelectorAll('nav a.l').forEach(function (a) {
+  a.classList.toggle('act', a.dataset.p === activePage);
+});
 
   // Address bar mein #/services likho
   try { history.replaceState(null, '', '#/' + p); } catch (e) {}
@@ -37,7 +50,17 @@ function go(p, scrollTo) {
 // Jab kisi link par dabein
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[data-p]');           // menu, logo, Home link
-  if (a) { e.preventDefault(); go(a.dataset.p); return; }
+  if (a) {
+    e.preventDefault();
+
+    go(a.dataset.p);
+
+    if (a.dataset.gallery) {
+        showGallery(a.dataset.gallery);
+    }
+
+    return;
+}
 
   a = e.target.closest('a[href="#enquiry"]');      // "Request a quote"
   if (a) { e.preventDefault(); go('home', 'enquiry'); }
@@ -49,11 +72,25 @@ go((location.hash || '').replace('#/', '').replace('#', ''));
 
 // Yahan apni photos ke naam likhna (abhi khaali hai)
 var PHOTOS = {
-  gate:      [],
-  tent:      [],
-  tractor:   [],
-  centering: [],
-  pump:      []
+  gate: Array.from({length: 12}, (_, i) =>
+    `images/gate-grill/gate-${String(i + 1).padStart(2, '0')}.webp`
+  ),
+
+  tent: Array.from({length: 18}, (_, i) =>
+    `images/tent-decoration/tent-${String(i + 1).padStart(2, '0')}.webp`
+  ),
+
+  tractor: Array.from({length: 18}, (_, i) =>
+    `images/tractor-agri/tractor-${String(i + 1).padStart(2, '0')}.webp`
+  ),
+
+  centering: Array.from({length: 12}, (_, i) =>
+    `images/centering/centring-${String(i + 1).padStart(2, '0')}.webp`
+  ),
+
+  pump: Array.from({length: 12}, (_, i) =>
+    `images/diesel-pump/pump-${String(i + 1).padStart(2, '0')}.webp`
+  )
 };
 
 // Har service ka naam aur emoji
@@ -64,6 +101,48 @@ var NAMES = {
   centering: ['Centering', '🏗️'],
   pump:      ['Diesel Pump', '💧']
 };
+// ===== Individual Service Page Galleries =====
+
+var FEATURED_PHOTOS = {
+    gate: [1, 2, 4, 6],
+    tent: [1, 2, 16, 12],
+    tractor: [14, 11, 3, 18],
+    centering: [1, 3, 10, 2],
+    pump: [1, 5, 6, 4]
+};
+
+function loadServiceGallery(key, galleryId) {
+
+    var gallery = document.getElementById(galleryId);
+
+    if (!gallery || !PHOTOS[key] || !FEATURED_PHOTOS[key]) {
+        return;
+    }
+
+    gallery.innerHTML = FEATURED_PHOTOS[key]
+        .filter(function (num) {
+            return PHOTOS[key][num - 1];
+        })
+        .map(function (num) {
+            return `<img
+                src="${PHOTOS[key][num - 1]}"
+                alt="${NAMES[key][0]} Work Photo ${num}"
+                loading="lazy"
+            >`;
+        }).join('');
+}
+
+// Load all individual service galleries
+
+loadServiceGallery('gate', 'gate-grill-gallery');
+
+loadServiceGallery('tent', 'tent-decoration-gallery');
+
+loadServiceGallery('tractor', 'tractor-agri-gallery');
+
+loadServiceGallery('centering', 'construction-centering-gallery');
+
+loadServiceGallery('pump', 'diesel-pump-gallery');
 
 // Chuni hui service ki photos dikhana
 function showGallery(key) {
@@ -92,20 +171,111 @@ document.getElementById('gt').onclick = function (e) {
   if (b) showGallery(b.dataset.g);
 };
 
-// Photo par dabane par bada dikhana
+// ===== Gallery Lightbox =====
+
 var lb = document.createElement('div');
 lb.className = 'lb';
-document.body.appendChild(lb);
-lb.onclick = function () { lb.classList.remove('on'); };
 
-document.getElementById('gal').onclick = function (e) {
-  var img = e.target.closest('img');
-  if (img) {
-    lb.innerHTML = '<img src="' + img.src + '" alt="">';
+lb.innerHTML = `
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-prev" aria-label="Previous">❮</button>
+  <img class="lb-photo" src="" alt="">
+  <button class="lb-next" aria-label="Next">❯</button>
+  <div class="lb-counter"></div>
+`;
+
+document.body.appendChild(lb);
+
+var galleryImages = [];
+var currentIndex = 0;
+
+var lbPhoto = lb.querySelector('.lb-photo');
+var lbCounter = lb.querySelector('.lb-counter');
+
+// Current photo dikhana
+function updateLightbox() {
+  lbPhoto.src = galleryImages[currentIndex].src;
+  lbPhoto.alt = galleryImages[currentIndex].alt;
+
+  lbCounter.textContent =
+    (currentIndex + 1) + ' / ' + galleryImages.length;
+}
+
+// Next aur previous photo
+function changePhoto(step) {
+  if (!galleryImages.length) return;
+
+  currentIndex =
+    (currentIndex + step + galleryImages.length)
+    % galleryImages.length;
+
+  updateLightbox();
+}
+
+// Lightbox close karna
+function closeLightbox() {
+  lb.classList.remove('on');
+  document.body.style.overflow = '';
+}
+// Gallery photo par click
+
+document.addEventListener('click', function (e) {
+
+    var img = e.target.closest(
+        '#gal img, .detail-gallery-grid img'
+    );
+
+    if (!img) return;
+
+    var gallery = img.closest(
+        '#gal, .detail-gallery-grid'
+    );
+
+    galleryImages = Array.from(
+        gallery.querySelectorAll('img')
+    );
+
+    currentIndex = galleryImages.indexOf(img);
+
+    updateLightbox();
+
     lb.classList.add('on');
-  }
+
+    document.body.style.overflow = 'hidden';
+
+});
+// Button controls
+lb.querySelector('.lb-close').onclick = closeLightbox;
+
+lb.querySelector('.lb-prev').onclick = function () {
+  changePhoto(-1);
 };
 
+lb.querySelector('.lb-next').onclick = function () {
+  changePhoto(1);
+};
+
+// Background click se close
+lb.onclick = function (e) {
+  if (e.target === lb) closeLightbox();
+};
+
+// Keyboard controls
+document.addEventListener('keydown', function (e) {
+  if (!lb.classList.contains('on')) return;
+
+  if (e.key === 'Escape') closeLightbox();
+
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    changePhoto(-1);
+  }
+
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    changePhoto(1);
+  }
+});
 // Page khulte hi pehla tab (Gate) dikhao
 showGallery('gate');
 // ===== Quotation form: WhatsApp par message bhejna =====
