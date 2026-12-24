@@ -1,109 +1,203 @@
-// ===== Phone ka menu kholna aur band karna =====
-var mn = document.getElementById('mn');
 
-document.getElementById('bg').onclick = function () {
-  mn.classList.toggle('open');
-};
+// ===== Website Mode =====
 
-mn.onclick = function () {
-  mn.classList.remove('open');
-};
-// ===== Menu se page badalna =====
-function go(p, scrollTo) {
-  // Agar aisa page nahi hai to Home dikhao
-  if (!document.getElementById('pg-' + p)) p = 'home';
+const isMultiPage = document.querySelectorAll('.pg').length === 1;
 
-  // Sab pages se 'on' hatao, sirf chune hue par lagao
-  document.querySelectorAll('.pg').forEach(function (e) {
-    e.classList.toggle('on', e.id === 'pg-' + p);
-  });
-
- // Menu mein jo page khula hai use narangi karo
-
-var servicePages = [
-  'gate-grill',
-  'tent-decoration',
-  'tractor-agri',
-  'construction-centering',
-  'diesel-pump'
+const servicePages = [
+    'gate-grill',
+    'tent-decoration',
+    'tractor-agri',
+    'construction-centering',
+    'diesel-pump'
 ];
 
-var activePage = servicePages.includes(p)
-  ? 'services'
-  : p;
+// ===== Mobile Navigation =====
 
-document.querySelectorAll('nav a.l').forEach(function (a) {
-  a.classList.toggle('act', a.dataset.p === activePage);
-});
+const mn = document.getElementById('mn');
+const bg = document.getElementById('bg');
 
-  // Address bar mein #/services likho
-  try { history.replaceState(null, '', '#/' + p); } catch (e) {}
+if (bg && mn) {
+    bg.onclick = function () {
+        mn.classList.toggle('open');
+    };
 
-  // Ya to kisi cheez tak scroll karo, ya page ke upar jao
-  if (scrollTo) {
-    var t = document.getElementById(scrollTo);
-    if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-  }
-  window.scrollTo(0, 0);
+    mn.onclick = function () {
+        mn.classList.remove('open');
+    };
 }
 
-// Jab kisi link par dabein
-document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[data-p]');           // menu, logo, Home link
-  if (a) {
-    e.preventDefault();
+// ===== Active Navigation =====
 
-    go(a.dataset.p);
+function setActivePage(page) {
+    const activePage = servicePages.includes(page)
+        ? 'services'
+        : page;
 
-    if (a.dataset.gallery) {
-        showGallery(a.dataset.gallery);
+    document.querySelectorAll('nav a.l').forEach(function (a) {
+        const active = a.dataset.p === activePage;
+
+        a.classList.toggle('act', active);
+
+        if (active) {
+            a.setAttribute('aria-current', 'page');
+        } else {
+            a.removeAttribute('aria-current');
+        }
+    });
+}
+
+// ===== Original Single Page Navigation =====
+
+function go(p, scrollTo) {
+    if (!document.getElementById('pg-' + p)) {
+        p = 'home';
     }
 
-    return;
+    document.querySelectorAll('.pg').forEach(function (e) {
+        e.classList.toggle('on', e.id === 'pg-' + p);
+    });
+
+    setActivePage(p);
+
+    try {
+        history.replaceState(null, '', '#/' + p);
+    } catch (e) {}
+
+    if (scrollTo) {
+        const target = document.getElementById(scrollTo);
+
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            return;
+        }
+    }
+
+    window.scrollTo(0, 0);
 }
 
-  a = e.target.closest('a[href="#enquiry"]');      // "Request a quote"
-  if (a) { e.preventDefault(); go('home', 'enquiry'); }
-});
+// ===== Navigation Configuration =====
 
-// Page khulte hi sahi page dikhao
-go((location.hash || '').replace('#/', '').replace('#', ''));
-// ===== Our Work: photo gallery =====
+if (isMultiPage) {
 
-// Yahan apni photos ke naam likhna (abhi khaali hai)
-var PHOTOS = {
-  gate: Array.from({length: 12}, (_, i) =>
-    `images/gate-grill/gate-${String(i + 1).padStart(2, '0')}.webp`
-  ),
+    const currentPage = document.querySelector('.pg');
 
-  tent: Array.from({length: 18}, (_, i) =>
-    `images/tent-decoration/tent-${String(i + 1).padStart(2, '0')}.webp`
-  ),
+    setActivePage(
+        currentPage.id.replace('pg-', '')
+    );
 
-  tractor: Array.from({length: 18}, (_, i) =>
-    `images/tractor-agri/tractor-${String(i + 1).padStart(2, '0')}.webp`
-  ),
+    // Preserve selected gallery category
+    document.querySelectorAll('a[data-gallery]').forEach(function (a) {
+        const url = new URL(a.href, location.href);
 
-  centering: Array.from({length: 12}, (_, i) =>
-    `images/centering/centring-${String(i + 1).padStart(2, '0')}.webp`
-  ),
+        url.searchParams.set(
+            'gallery',
+            a.dataset.gallery
+        );
 
-  pump: Array.from({length: 12}, (_, i) =>
-    `images/diesel-pump/pump-${String(i + 1).padStart(2, '0')}.webp`
-  )
+        a.href = url.href;
+    });
+
+    // Support previously shared hash-based URLs
+    const oldPage = location.hash.startsWith('#/')
+        ? location.hash.slice(2)
+        : '';
+
+    const validPages = [
+        'home', 'services', 'about',
+        'work', 'reviews', 'faq', 'contact',
+        ...servicePages
+    ];
+
+    if (
+        currentPage.id === 'pg-home' &&
+        validPages.includes(oldPage)
+    ) {
+        location.replace(
+            oldPage === 'home'
+                ? '/'
+                : '/' + oldPage + '/'
+        );
+    }
+
+} else {
+
+    document.addEventListener('click', function (e) {
+
+        const a = e.target.closest('a[data-p]');
+
+        if (a) {
+            e.preventDefault();
+
+            go(a.dataset.p);
+
+            if (a.dataset.gallery) {
+                showGallery(a.dataset.gallery);
+            }
+
+            return;
+        }
+
+        const quote = e.target.closest('a[href="#enquiry"]');
+
+        if (quote) {
+            e.preventDefault();
+            go('home', 'enquiry');
+        }
+    });
+
+    go(
+        (location.hash || '')
+            .replace('#/', '')
+            .replace('#', '')
+    );
+}
+
+// ===== Image Paths =====
+
+const IMAGE_ROOT = isMultiPage
+    ? '/images/'
+    : 'images/';
+
+// ===== Our Work Photos =====
+
+const PHOTOS = {
+    gate: Array.from({ length: 12 }, (_, i) =>
+        `${IMAGE_ROOT}gate-grill/gate-${String(i + 1).padStart(2, '0')}.webp`
+    ),
+
+    tent: Array.from({ length: 18 }, (_, i) =>
+        `${IMAGE_ROOT}tent-decoration/tent-${String(i + 1).padStart(2, '0')}.webp`
+    ),
+
+    tractor: Array.from({ length: 18 }, (_, i) =>
+        `${IMAGE_ROOT}tractor-agri/tractor-${String(i + 1).padStart(2, '0')}.webp`
+    ),
+
+    centering: Array.from({ length: 12 }, (_, i) =>
+        `${IMAGE_ROOT}centering/centring-${String(i + 1).padStart(2, '0')}.webp`
+    ),
+
+    pump: Array.from({ length: 12 }, (_, i) =>
+        `${IMAGE_ROOT}diesel-pump/pump-${String(i + 1).padStart(2, '0')}.webp`
+    )
 };
 
-// Har service ka naam aur emoji
-var NAMES = {
-  gate:      ['Gate & Grill', '🚪'],
-  tent:      ['Tent & Decoration', '⛺'],
-  tractor:   ['Tractor Work', '🚜'],
-  centering: ['Centering', '🏗️'],
-  pump:      ['Diesel Pump', '💧']
-};
-// ===== Individual Service Page Galleries =====
+// ===== Service Names =====
 
-var FEATURED_PHOTOS = {
+const NAMES = {
+    gate: ['Gate & Grill', '🚪'],
+    tent: ['Tent & Decoration', '⛺'],
+    tractor: ['Tractor Work', '🚜'],
+    centering: ['Centering', '🏗️'],
+    pump: ['Diesel Pump', '💧']
+};
+
+// ===== Featured Service Photos =====
+
+const FEATURED_PHOTOS = {
     gate: [1, 2, 4, 6],
     tent: [1, 2, 16, 12],
     tractor: [14, 11, 3, 18],
@@ -113,26 +207,24 @@ var FEATURED_PHOTOS = {
 
 function loadServiceGallery(key, galleryId) {
 
-    var gallery = document.getElementById(galleryId);
+    const gallery = document.getElementById(galleryId);
 
     if (!gallery || !PHOTOS[key] || !FEATURED_PHOTOS[key]) {
         return;
     }
 
     gallery.innerHTML = FEATURED_PHOTOS[key]
-        .filter(function (num) {
-            return PHOTOS[key][num - 1];
-        })
-        .map(function (num) {
-            return `<img
+        .filter(num => PHOTOS[key][num - 1])
+        .map(num => `
+            <img
                 src="${PHOTOS[key][num - 1]}"
                 alt="${NAMES[key][0]} Work Photo ${num}"
                 loading="lazy"
-            >`;
-        }).join('');
+            >
+        `).join('');
 }
 
-// Load all individual service galleries
+// Load individual service galleries
 
 loadServiceGallery('gate', 'gate-grill-gallery');
 
@@ -144,90 +236,132 @@ loadServiceGallery('centering', 'construction-centering-gallery');
 
 loadServiceGallery('pump', 'diesel-pump-gallery');
 
-// Chuni hui service ki photos dikhana
+// ===== Main Gallery =====
+
 function showGallery(key) {
-  var list = PHOTOS[key];
-  var count = list.length || 12;   // photo nahi to 12 khaali dabbe
-  var html = '';
 
-  for (var i = 0; i < count; i++) {
-    if (list[i]) {
-      html += '<div class="p"><img loading="lazy" src="' + list[i] + '" alt="' + NAMES[key][0] + ' ' + (i + 1) + '"></div>';
-    } else {
-      html += '<div class="t"><b>' + NAMES[key][1] + '</b>' + NAMES[key][0] + '<br>Photo ' + (i + 1) + '</div>';
+    const gallery = document.getElementById('gal');
+
+    if (!gallery || !PHOTOS[key]) {
+        return;
     }
-  }
-  document.getElementById('gal').innerHTML = html;
 
-  // Chuna hua tab narangi karo
-  document.querySelectorAll('#gt button').forEach(function (b) {
-    b.classList.toggle('on', b.dataset.g === key);
-  });
+    gallery.innerHTML = PHOTOS[key]
+        .map((photo, i) => `
+            <div class="p">
+                <img
+                    loading="lazy"
+                    src="${photo}"
+                    alt="${NAMES[key][0]} ${i + 1}"
+                >
+            </div>
+        `).join('');
+
+    document.querySelectorAll('#gt button').forEach(function (b) {
+        b.classList.toggle('on', b.dataset.g === key);
+    });
 }
 
-// Tab dabane par us service ki photos dikhao
-document.getElementById('gt').onclick = function (e) {
-  var b = e.target.closest('button');
-  if (b) showGallery(b.dataset.g);
-};
+// ===== Gallery Category Tabs =====
+
+const galleryTabs = document.getElementById('gt');
+
+if (galleryTabs) {
+
+    galleryTabs.onclick = function (e) {
+
+        const b = e.target.closest('button[data-g]');
+
+        if (!b || !PHOTOS[b.dataset.g]) return;
+
+        showGallery(b.dataset.g);
+
+        if (isMultiPage) {
+            const url = new URL(location.href);
+
+            url.searchParams.set('gallery', b.dataset.g);
+
+            history.replaceState(null, '', url);
+        }
+    };
+
+    const selectedGallery = new URLSearchParams(
+        location.search
+    ).get('gallery');
+
+    showGallery(
+        PHOTOS[selectedGallery]
+            ? selectedGallery
+            : 'gate'
+    );
+}
 
 // ===== Gallery Lightbox =====
 
-var lb = document.createElement('div');
+const lb = document.createElement('div');
+
 lb.className = 'lb';
 
 lb.innerHTML = `
-  <button class="lb-close" aria-label="Close">✕</button>
-  <button class="lb-prev" aria-label="Previous">❮</button>
-  <img class="lb-photo" src="" alt="">
-  <button class="lb-next" aria-label="Next">❯</button>
-  <div class="lb-counter"></div>
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" aria-label="Previous">❮</button>
+    <img class="lb-photo" alt="">
+    <button class="lb-next" aria-label="Next">❯</button>
+    <div class="lb-counter"></div>
 `;
 
 document.body.appendChild(lb);
 
-var galleryImages = [];
-var currentIndex = 0;
+let galleryImages = [];
+let currentIndex = 0;
 
-var lbPhoto = lb.querySelector('.lb-photo');
-var lbCounter = lb.querySelector('.lb-counter');
+const lbPhoto = lb.querySelector('.lb-photo');
+const lbCounter = lb.querySelector('.lb-counter');
 
-// Current photo dikhana
+// Display current photo
+
 function updateLightbox() {
-  lbPhoto.src = galleryImages[currentIndex].src;
-  lbPhoto.alt = galleryImages[currentIndex].alt;
 
-  lbCounter.textContent =
-    (currentIndex + 1) + ' / ' + galleryImages.length;
+    if (!galleryImages[currentIndex]) return;
+
+    lbPhoto.src = galleryImages[currentIndex].src;
+    lbPhoto.alt = galleryImages[currentIndex].alt;
+
+    lbCounter.textContent =
+        (currentIndex + 1) + ' / ' + galleryImages.length;
 }
 
-// Next aur previous photo
+// Next and previous photos
+
 function changePhoto(step) {
-  if (!galleryImages.length) return;
 
-  currentIndex =
-    (currentIndex + step + galleryImages.length)
-    % galleryImages.length;
+    if (!galleryImages.length) return;
 
-  updateLightbox();
+    currentIndex =
+        (currentIndex + step + galleryImages.length)
+        % galleryImages.length;
+
+    updateLightbox();
 }
 
-// Lightbox close karna
+// Close lightbox
+
 function closeLightbox() {
-  lb.classList.remove('on');
-  document.body.style.overflow = '';
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
 }
-// Gallery photo par click
+
+// Open lightbox
 
 document.addEventListener('click', function (e) {
 
-    var img = e.target.closest(
+    const img = e.target.closest(
         '#gal img, .detail-gallery-grid img'
     );
 
     if (!img) return;
 
-    var gallery = img.closest(
+    const gallery = img.closest(
         '#gal, .detail-gallery-grid'
     );
 
@@ -242,95 +376,141 @@ document.addEventListener('click', function (e) {
     lb.classList.add('on');
 
     document.body.style.overflow = 'hidden';
-
 });
-// Button controls
+
+// Lightbox buttons
+
 lb.querySelector('.lb-close').onclick = closeLightbox;
 
 lb.querySelector('.lb-prev').onclick = function () {
-  changePhoto(-1);
+    changePhoto(-1);
 };
 
 lb.querySelector('.lb-next').onclick = function () {
-  changePhoto(1);
+    changePhoto(1);
 };
 
-// Background click se close
+// Close on background click
+
 lb.onclick = function (e) {
-  if (e.target === lb) closeLightbox();
+    if (e.target === lb) closeLightbox();
 };
 
 // Keyboard controls
+
 document.addEventListener('keydown', function (e) {
-  if (!lb.classList.contains('on')) return;
 
-  if (e.key === 'Escape') closeLightbox();
+    if (!lb.classList.contains('on')) return;
 
-  if (e.key === 'ArrowLeft') {
-    e.preventDefault();
-    changePhoto(-1);
-  }
+    if (e.key === 'Escape') {
+        closeLightbox();
+    }
 
-  if (e.key === 'ArrowRight') {
-    e.preventDefault();
-    changePhoto(1);
-  }
-});
-// Page khulte hi pehla tab (Gate) dikhao
-showGallery('gate');
-// ===== Quotation form: WhatsApp par message bhejna =====
-document.getElementById('f').onsubmit = function (e) {
-  e.preventDefault();   // page reload mat karo
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changePhoto(-1);
+    }
 
-  // Form mein jo likha hai wo padho
-  var name    = document.getElementById('n').value;
-  var phone   = document.getElementById('p').value;
-  var service = document.getElementById('s').value;
-  var need    = document.getElementById('m').value;
-
-  // WhatsApp ka message banao
-  var msg = 'Hello, I am ' + name
-          + '. Service: ' + service
-          + '. Phone: ' + phone
-          + '. Requirement: ' + (need || 'I would like to know the rates');
-
-  // "Open WhatsApp" button mein asli link bharo
-  var link = document.getElementById('wl');
-  link.href = 'https://wa.me/919798667967?text=' + encodeURIComponent(msg);
-
-  // "Enquiry taiyar hai" dabba dikhao, aur WhatsApp khol do
-  document.getElementById('ok').style.display = 'block';
-  link.click();
-};
-// ===== Laptop par call/email ka popup =====
-document.addEventListener('click', function (e) {
-  var a = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-  if (!a) return;
-
-  // Phone par seedha call/mail lagne do
-  if (/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)) return;
-
-  e.preventDefault();   // laptop par popup dikhao
-  var isMail = a.getAttribute('href').indexOf('mailto:') === 0;
-  var box = document.querySelector('#md .mb');
-  var nums = box.querySelectorAll('.num');
-
-  box.querySelector('h3').textContent = isMail ? 'Email us' : 'Call us';
-  box.querySelector('p').textContent = isMail
-    ? 'Touch and hold the email to copy it'
-    : 'Touch and hold the number to copy, then dial';
-
-  // Email ho to sirf email dikhao, call ho to teeno number
-  nums[0].textContent = isMail ? 'nishu22575@gmail.com' : '9798667967';
-  nums[0].style.fontSize = isMail ? '1.05rem' : '';
-  nums.forEach(function (x, i) {
-    x.style.display = (isMail && i > 0) ? 'none' : '';
-  });
-
-  document.getElementById('md').classList.add('on');
+    if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        changePhoto(1);
+    }
 });
 
-// Close dabane par popup band
-document.getElementById('mc').onclick = function () {
-  document.getElementById('md').classList.remove('on');
-};
+// ===== WhatsApp Quotation Form =====
+
+const quotationForm = document.getElementById('f');
+
+if (quotationForm) {
+
+    quotationForm.onsubmit = function (e) {
+
+        e.preventDefault();
+
+        const name = document.getElementById('n').value;
+        const phone = document.getElementById('p').value;
+        const service = document.getElementById('s').value;
+        const need = document.getElementById('m').value;
+
+        const msg =
+            'Hello, I am ' + name +
+            '. Service: ' + service +
+            '. Phone: ' + phone +
+            '. Requirement: ' +
+            (need || 'I would like to know the rates');
+
+        const link = document.getElementById('wl');
+
+        link.href =
+            'https://wa.me/919798667967?text=' +
+            encodeURIComponent(msg);
+
+        document.getElementById('ok').style.display = 'block';
+
+        link.click();
+    };
+}
+
+// ===== Desktop Call and Email Popup =====
+
+const contactModal = document.getElementById('md');
+const modalClose = document.getElementById('mc');
+
+if (contactModal) {
+
+    document.addEventListener('click', function (e) {
+
+        const a = e.target.closest(
+            'a[href^="tel:"], a[href^="mailto:"]'
+        );
+
+        if (!a) return;
+
+        if (/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)) {
+            return;
+        }
+
+        const box = contactModal.querySelector('.mb');
+
+        if (!box) return;
+
+        const nums = box.querySelectorAll('.num');
+
+        if (!nums.length) return;
+
+        e.preventDefault();
+
+        const href = a.getAttribute('href');
+
+        const isMail = href.startsWith('mailto:');
+
+        box.querySelector('h3').textContent =
+            isMail ? 'Email us' : 'Call us';
+
+        box.querySelector('p').textContent =
+            isMail
+                ? 'Select and copy the email address'
+                : 'Select and copy the number, then dial';
+
+        nums[0].textContent = isMail
+            ? href.slice(7).split('?')[0]
+            : href.slice(4).replace(/^\+91/, '');
+
+        nums[0].style.fontSize =
+            isMail ? '1.05rem' : '';
+
+        nums.forEach(function (x, i) {
+            x.style.display =
+                (isMail && i > 0) ? 'none' : '';
+        });
+
+        contactModal.classList.add('on');
+    });
+}
+
+if (modalClose && contactModal) {
+
+    modalClose.onclick = function () {
+        contactModal.classList.remove('on');
+    };
+}

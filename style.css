@@ -7,7 +7,7 @@
   --navy:#0b1f4b;
   --navy2:#1b3f86;
   --navy-dark:#07142f;
-  --acc:#f26b1d;
+  --acc:#c2410c;
   --acc-dark:#c24a05;
   --gold:#f2b134;
   --line:#dbe3ef;
@@ -587,6 +587,7 @@ details p{margin-top:9px;color:var(--mute);font-size:15px}
 .ci{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .ci div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 .ci h3{font-size:1.02rem;margin-bottom:7px}
+.ci .contact-email{word-break:break-all}
 .ci p{color:var(--mute);font-size:15px}
 
 /* ===== Footer ===== */
@@ -607,7 +608,7 @@ footer b{color:#fff}
     position: fixed;
     right: 16px;
     bottom: 65px;
-    background: #25d366;
+    background: #12823e;
     color: #fff;
     font-weight: 700;
     padding: 14px 22px;
@@ -1094,7 +1095,6 @@ nav a.l.act::after {
 #pg-tent-decoration .detail-image img {
     object-fit: cover;
     object-position: 40% 60%;
-}
 }
 /* Business Information */
 
