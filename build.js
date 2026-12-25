@@ -30,7 +30,7 @@ const PAGES = {
 const SEO = {
 
     home: {
-        title: 'Nishant Enterprises | Local Services in Pandwa, Palamu',
+        title: 'Nishant Enterprises | Gate & Grill, Tent House, Tractor Services in Palamu',
         description: 'Nishant Enterprises in Chhechhauri, Pandwa, Palamu offers gate and grill fabrication, tent decoration, tractor, centering and diesel pump services.'
     },
 

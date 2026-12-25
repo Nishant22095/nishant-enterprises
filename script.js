@@ -17,13 +17,32 @@ const mn = document.getElementById('mn');
 const bg = document.getElementById('bg');
 
 if (bg && mn) {
+
+    function setMenu(open) {
+        mn.classList.toggle('open', open);
+
+        bg.setAttribute('aria-expanded', String(open));
+
+        bg.setAttribute(
+            'aria-label',
+            open ? 'Close menu' : 'Open menu'
+        );
+    }
+
     bg.onclick = function () {
-        mn.classList.toggle('open');
+        setMenu(!mn.classList.contains('open'));
     };
 
     mn.onclick = function () {
-        mn.classList.remove('open');
+        setMenu(false);
     };
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mn.classList.contains('open')) {
+            setMenu(false);
+            bg.focus();
+        }
+    });
 }
 
 // ===== Active Navigation =====
@@ -48,9 +67,22 @@ function setActivePage(page) {
 
 // ===== Original Single Page Navigation =====
 
-function go(p, scrollTo) {
+const sourcePageHistory = [];
+
+function go(p, scrollTo, remember = true) {
     if (!document.getElementById('pg-' + p)) {
         p = 'home';
+    }
+
+    const currentPage = document.querySelector('.pg.on');
+
+    if (
+        !isMultiPage &&
+        remember &&
+        currentPage &&
+        currentPage.id !== 'pg-' + p
+    ) {
+        sourcePageHistory.push(currentPage.id.slice(3));
     }
 
     document.querySelectorAll('.pg').forEach(function (e) {
@@ -148,11 +180,14 @@ if (isMultiPage) {
         }
     });
 
-    go(
-        (location.hash || '')
-            .replace('#/', '')
-            .replace('#', '')
-    );
+const initialPage = (location.hash || '')
+    .replace(/^#\/?/, '');
+
+if (initialPage === 'enquiry') {
+    go('home', 'enquiry');
+} else {
+    go(initialPage);
+}
 }
 
 // ===== Image Paths =====
@@ -188,11 +223,11 @@ const PHOTOS = {
 // ===== Service Names =====
 
 const NAMES = {
-    gate: ['Gate & Grill', '🚪'],
-    tent: ['Tent & Decoration', '⛺'],
-    tractor: ['Tractor Work', '🚜'],
-    centering: ['Centering', '🏗️'],
-    pump: ['Diesel Pump', '💧']
+    gate: 'Gate & Grill',
+    tent: 'Tent & Decoration',
+    tractor: 'Tractor Work',
+    centering: 'Centering',
+    pump: 'Diesel Pump'
 };
 
 // ===== Featured Service Photos =====
@@ -218,7 +253,7 @@ function loadServiceGallery(key, galleryId) {
         .map(num => `
             <img
                 src="${PHOTOS[key][num - 1]}"
-                alt="${NAMES[key][0]} Work Photo ${num}"
+                alt="${NAMES[key]} Work Photo ${num}"
                 loading="lazy"
             >
         `).join('');
@@ -241,18 +276,58 @@ loadServiceGallery('pump', 'diesel-pump-gallery');
 function showGallery(key) {
 
     const gallery = document.getElementById('gal');
+    const featured = document.getElementById('work-featured');
+    const title = document.getElementById('work-title');
+    const count = document.getElementById('work-count');
 
-    if (!gallery || !PHOTOS[key]) {
+    if (!gallery || !Array.isArray(PHOTOS[key])) {
         return;
     }
 
-    gallery.innerHTML = PHOTOS[key]
+    const photos = PHOTOS[key];
+    const featuredIndex = FEATURED_PHOTOS[key][0] - 1;
+
+    if (title) {
+        title.textContent = NAMES[key] + ' Collection';
+    }
+
+    if (count) {
+        count.textContent = photos.length + ' Photos';
+    }
+
+   if (featured) {
+    featured.innerHTML = `
+        <div class="featured-image">
+            <img
+                src="${photos[featuredIndex]}"
+                alt="${NAMES[key]} Featured Work"
+            >
+        </div>
+
+        <div class="featured-info">
+            <span class="featured-tag">★ FEATURED WORK</span>
+
+            <h3>${NAMES[key]}</h3>
+
+            <p>
+                Explore our real work, quality workmanship
+                and attention to detail.
+            </p>
+
+            <button type="button" class="featured-view">
+                View Full Photo ↗
+            </button>
+        </div>
+    `;
+}
+
+    gallery.innerHTML = photos
         .map((photo, i) => `
             <div class="p">
                 <img
                     loading="lazy"
                     src="${photo}"
-                    alt="${NAMES[key][0]} ${i + 1}"
+                    alt="${NAMES[key]} ${i + 1}"
                 >
             </div>
         `).join('');
@@ -272,8 +347,7 @@ if (galleryTabs) {
 
         const b = e.target.closest('button[data-g]');
 
-        if (!b || !PHOTOS[b.dataset.g]) return;
-
+if (!b || !Array.isArray(PHOTOS[b.dataset.g])) return;
         showGallery(b.dataset.g);
 
         if (isMultiPage) {
@@ -290,7 +364,7 @@ if (galleryTabs) {
     ).get('gallery');
 
     showGallery(
-        PHOTOS[selectedGallery]
+        Array.isArray(PHOTOS[selectedGallery])
             ? selectedGallery
             : 'gate'
     );
@@ -355,21 +429,33 @@ function closeLightbox() {
 
 document.addEventListener('click', function (e) {
 
-    const img = e.target.closest(
-        '#gal img, .detail-gallery-grid img'
-    );
+    const featuredButton = e.target.closest('.featured-view');
+
+    const img = featuredButton
+        ? featuredButton.closest('#work-featured')?.querySelector('img')
+        : e.target.closest(
+            '#gal img, #work-featured img, .detail-gallery-grid img'
+        );
 
     if (!img) return;
 
-    const gallery = img.closest(
-        '#gal, .detail-gallery-grid'
-    );
+    const isFeatured = img.closest('#work-featured');
+
+    const gallery = isFeatured
+        ? document.getElementById('gal')
+        : img.closest('#gal, .detail-gallery-grid');
+
+    if (!gallery) return;
 
     galleryImages = Array.from(
         gallery.querySelectorAll('img')
     );
 
-    currentIndex = galleryImages.indexOf(img);
+    currentIndex = isFeatured
+        ? galleryImages.findIndex(photo => photo.src === img.src)
+        : galleryImages.indexOf(img);
+
+    if (currentIndex < 0) return;
 
     updateLightbox();
 
@@ -377,7 +463,6 @@ document.addEventListener('click', function (e) {
 
     document.body.style.overflow = 'hidden';
 });
-
 // Lightbox buttons
 
 lb.querySelector('.lb-close').onclick = closeLightbox;
@@ -458,6 +543,11 @@ const modalClose = document.getElementById('mc');
 
 if (contactModal) {
 
+    const box = contactModal.querySelector('.mb');
+    const cards = box.querySelectorAll('.popup-contact');
+    const nums = box.querySelectorAll('.num');
+    const copyButtons = box.querySelectorAll('.copy-number');
+
     document.addEventListener('click', function (e) {
 
         const a = e.target.closest(
@@ -470,47 +560,218 @@ if (contactModal) {
             return;
         }
 
-        const box = contactModal.querySelector('.mb');
-
-        if (!box) return;
-
-        const nums = box.querySelectorAll('.num');
-
-        if (!nums.length) return;
-
         e.preventDefault();
 
         const href = a.getAttribute('href');
-
         const isMail = href.startsWith('mailto:');
 
         box.querySelector('h3').textContent =
-            isMail ? 'Email us' : 'Call us';
+            isMail ? 'Email Us' : 'Call Us';
 
         box.querySelector('p').textContent =
             isMail
-                ? 'Select and copy the email address'
-                : 'Select and copy the number, then dial';
+                ? 'Copy our email address to contact us.'
+                : 'Contact us for service enquiries and bookings.';
+
+        cards[0].querySelector('small').textContent =
+            isMail ? 'Email Address' : 'Primary Contact';
 
         nums[0].textContent = isMail
             ? href.slice(7).split('?')[0]
-            : href.slice(4).replace(/^\+91/, '');
+            : '+91 97986 67967';
+
+        nums[1].textContent = '+91 72950 01770';
 
         nums[0].style.fontSize =
             isMail ? '1.05rem' : '';
 
-        nums.forEach(function (x, i) {
-            x.style.display =
-                (isMail && i > 0) ? 'none' : '';
-        });
+        cards[1].style.display =
+            isMail ? 'none' : '';
+
+        copyButtons[0].textContent =
+            isMail ? 'Copy Email' : 'Copy Number';
+
+        copyButtons[1].textContent = 'Copy Number';
 
         contactModal.classList.add('on');
     });
+
+   copyButtons.forEach(function (button, i) {
+
+    let resetTimer;
+    let attempt = 0;
+
+    button.addEventListener('click', async function () {
+
+        const currentAttempt = ++attempt;
+
+        clearTimeout(resetTimer);
+
+        const value = nums[i].textContent.trim();
+        const isEmail = value.includes('@');
+
+        const original = isEmail
+            ? 'Copy Email'
+            : 'Copy Number';
+
+        const text = isEmail
+            ? value
+            : value.replace(/\s/g, '');
+
+        let feedback;
+
+        try {
+            await navigator.clipboard.writeText(text);
+            feedback = 'Copied!';
+        } catch (error) {
+            feedback = 'Select and copy manually';
+        }
+
+        if (
+            currentAttempt !== attempt ||
+            nums[i].textContent.trim() !== value
+        ) {
+            return;
+        }
+
+        button.textContent = feedback;
+
+        resetTimer = setTimeout(function () {
+            if (
+                currentAttempt === attempt &&
+                nums[i].textContent.trim() === value &&
+                button.textContent === feedback
+            ) {
+                button.textContent = original;
+            }
+        }, 1500);
+
+    });
+
+});
+
+    if (modalClose) {
+        modalClose.onclick = function () {
+            contactModal.classList.remove('on');
+        };
+    }
+
+    contactModal.addEventListener('click', function (e) {
+        if (e.target === contactModal) {
+            contactModal.classList.remove('on');
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            contactModal.classList.remove('on');
+        }
+    });
+}
+// Back button for internal pages
+
+const BACK_TO_TOP_KEY = 'nishant-back-to-top';
+
+if (isMultiPage) {
+    window.addEventListener('pageshow', function () {
+        try {
+            if (sessionStorage.getItem(BACK_TO_TOP_KEY) === '1') {
+
+                sessionStorage.removeItem(BACK_TO_TOP_KEY);
+
+                setTimeout(function () {
+                    window.scrollTo({
+                        top: 0,
+                        left: 0,
+                        behavior: 'instant'
+                    });
+                }, 0);
+            }
+        } catch (error) {}
+    });
 }
 
-if (modalClose && contactModal) {
+document.querySelectorAll('.crumb').forEach(function (crumb) {
 
-    modalClose.onclick = function () {
-        contactModal.classList.remove('on');
-    };
-}
+    const back = document.createElement('a');
+    back.href = '/';
+    back.textContent = '← Back';
+
+    back.addEventListener('click', function (e) {
+
+        e.preventDefault();
+
+        if (!isMultiPage) {
+            go(sourcePageHistory.pop() || 'home', null, false);
+            return;
+        }
+
+        if (
+            document.referrer &&
+            new URL(document.referrer).origin === location.origin &&
+            history.length > 1
+        ) {
+            try {
+                sessionStorage.setItem(BACK_TO_TOP_KEY, '1');
+            } catch (error) {}
+
+            history.back();
+
+        } else {
+            location.href = '/';
+        }
+
+    });
+
+    crumb.prepend(back);
+});
+// ===== Automatic Quotation Service Selection =====
+
+(function () {
+
+    function selectQuoteService(service) {
+        const dropdown = document.getElementById('s');
+
+        if (!dropdown || !service) return;
+
+        const valid = Array.from(dropdown.options).some(
+            option => option.value === service
+        );
+
+        if (valid) {
+            dropdown.value = service;
+        }
+    }
+
+    document.querySelectorAll('a[data-quote-service]')
+        .forEach(function (link) {
+
+            const service = link.dataset.quoteService;
+
+            if (isMultiPage) {
+
+                const url = new URL(link.href);
+
+                url.searchParams.set('service', service);
+
+                link.href = url.href;
+
+            } else {
+
+                link.addEventListener('click', function () {
+                    selectQuoteService(service);
+                });
+
+            }
+        });
+
+    if (isMultiPage && location.hash === '#enquiry') {
+
+        const service = new URLSearchParams(
+            location.search
+        ).get('service');
+
+        selectQuoteService(service);
+    }
+
+})();
