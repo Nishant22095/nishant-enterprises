@@ -131,7 +131,7 @@
         <li><a class="l" href="#/reviews" data-p="reviews">Reviews</a></li>
         <li><a class="l" href="#/contact" data-p="contact">Contact</a></li>
         <li><a class="l" href="#/faq" data-p="faq">FAQ</a></li>
-        <li><a class="btn s" href="tel:+919798667967">Call&nbsp;Now</a></li>
+        <li><a class="btn s" href="/admin/">Admin&nbsp;Login</a></li>
       </ul>
     </nav>
 
@@ -175,7 +175,7 @@
   <label for="n">Full Name <span>*</span></label>
   <div class="quote-field">
     <span class="field-icon">♙</span>
-    <input id="n" type="text"
+    <input id="n" type="text" minlength="2" maxlength="150" autocomplete="name"
       placeholder="Enter your full name" required>
   </div>
 
@@ -185,7 +185,7 @@
     <span class="country-code">+91</span>
     <input id="p" type="tel"
       inputmode="numeric"
-      pattern="[0-9]{10}"
+      pattern="[6-9][0-9]{9}"
       maxlength="10"
       placeholder="Enter 10-digit mobile number" required>
   </div>
@@ -206,7 +206,7 @@
   <label for="m">Your Requirements (Optional)</label>
   <div class="quote-field quote-message">
     <span class="field-icon">✎</span>
-    <textarea id="m" rows="2"
+    <textarea id="m" rows="2" maxlength="2000"
       placeholder="Describe your work or requirements..."></textarea>
   </div>
 
@@ -1477,6 +1477,8 @@
 <section class="about-intro">
   <div class="w">
 
+    <!-- NE About Polish v1 -->
+    <div class="ne-about-summary">
     <div class="about-heading">
       <span>WHO WE ARE</span>
       <h2>Welcome to Nishant Enterprises</h2>
@@ -1500,7 +1502,8 @@
       </p>
     </div>
 
-    <div class="about-stats">
+    </div>
+    <div class="about-stats" aria-label="Business at a glance">
 
       <div>
         <strong>15+</strong>
@@ -1536,28 +1539,28 @@
     <div class="about-why-grid">
 
       <div class="about-why-card">
-        <div class="about-icon">01</div>
+        <div class="about-icon" aria-hidden="true">✓</div>
         <h3>Quality Workmanship</h3>
         <p>Careful design and professional finishing
           on every job.</p>
       </div>
 
       <div class="about-why-card">
-        <div class="about-icon">02</div>
+        <div class="about-icon" aria-hidden="true">◷</div>
         <h3>On-Time Delivery</h3>
         <p>Reliable service with a commitment
           to timely completion.</p>
       </div>
 
       <div class="about-why-card">
-        <div class="about-icon">03</div>
+        <div class="about-icon" aria-hidden="true">▦</div>
         <h3>Everything Under One Roof</h3>
         <p>Five business services with one
           trusted team.</p>
       </div>
 
       <div class="about-why-card">
-        <div class="about-icon">04</div>
+        <div class="about-icon" aria-hidden="true">⚒</div>
         <h3>Experienced Team</h3>
         <p>Years of practical experience
           and dedicated service.</p>
@@ -1569,7 +1572,7 @@
 </section>
 
  <!-- ===== OWNER PROFILE ===== -->
-<section>
+<section class="ne-about-owner">
   <div class="w">
 
     <div class="st">
@@ -1607,7 +1610,8 @@
   under one roof.
 </p>
 
-       <div class="owner-experience">
+       </div>
+       <div class="owner-experience" aria-label="Service experience">
 
   <div>
     <strong>10+</strong>
@@ -1638,8 +1642,6 @@
         <div class="owner-tagline">
           Your Work, Our Commitment.
         </div>
-
-      </div>
 
     </div>
 
@@ -1710,12 +1712,14 @@
 
       <p class="gn">Tap any photo to view full size</p>
 
-      <div class="work-cta">
+    </div>
+
+    <div class="work-cta">
+      <div class="w">
         <h2>Like What You See?</h2>
         <p>Get quality work customized to your requirements.</p>
         <a href="#enquiry" class="btn">Request a Quote &rarr;</a>
       </div>
-
     </div>
   </section>
 
@@ -1743,7 +1747,7 @@
         </div>
 
    <div class="reviews-summary">
-  <span>4 Customer Reviews</span>
+  <span>Customer Reviews</span>
 
   <div class="review-actions">
     <button type="button" class="btn" id="write-review">
@@ -1762,69 +1766,7 @@ Rate us on Google ↗
 </div>
       </div>
 
-      <div class="reviews-grid">
-
-        <div class="rv">
-          <div class="review-top">
-            <div class="review-avatar">A</div>
-            <div class="review-customer">
-              <b>Ankit</b>
-              <small>Chhechhauri</small>
-            </div>
-            <div class="s">★★★★★</div>
-          </div>
-          <div class="review-body">
-            <p>Very good gate. The design and finishing are both excellent.</p>
-            <span class="review-service">Gate &amp; Grill</span>
-          </div>
-        </div>
-
-        <div class="rv">
-          <div class="review-top">
-            <div class="review-avatar">R</div>
-            <div class="review-customer">
-              <b>Ritesh</b>
-              <small>Chhechhauri</small>
-            </div>
-            <div class="s">★★★★★</div>
-          </div>
-          <div class="review-body">
-            <p>The tractor work for my farm was done on time. Great service.</p>
-            <span class="review-service">Tractor Service</span>
-          </div>
-        </div>
-
-        <div class="rv">
-          <div class="review-top">
-            <div class="review-avatar">P</div>
-            <div class="review-customer">
-              <b>Prince</b>
-              <small>Lamipatra</small>
-            </div>
-            <div class="s">★★★★★</div>
-          </div>
-          <div class="review-body">
-            <p>The tent and decoration looked beautiful. Everything was ready on time.</p>
-            <span class="review-service">Tent &amp; Decoration</span>
-          </div>
-        </div>
-
-        <div class="rv">
-          <div class="review-top">
-            <div class="review-avatar">A</div>
-            <div class="review-customer">
-              <b>Amar</b>
-              <small>Barwadih</small>
-            </div>
-            <div class="s">★★★★★</div>
-          </div>
-          <div class="review-body">
-            <p>The roof slab work was completed well. Both work and quality were great.</p>
-            <span class="review-service">Centering</span>
-          </div>
-        </div>
-
-      </div>
+      <div class="reviews-grid" aria-live="polite"><div class="ne-review-notice">Customer reviews will appear here when available.</div></div>
 
       <p class="reviews-thanks">
         Thank you for trusting Nishant Enterprises.
@@ -2228,7 +2170,7 @@ Rate us on Google ↗
       </div>
 
       <!-- Business Address & Map -->
-      <div class="contact-card">
+      <div class="contact-card ne-contact-address">
 
         <div class="contact-card-heading">
           <span class="contact-icon">📍</span>
@@ -2259,14 +2201,16 @@ Rate us on Google ↗
 </div>
 
       <!-- Quotation CTA -->
-      <div class="work-cta">
+    </div>
+
+    <div class="work-cta">
+      <div class="w">
         <h2>Have a Service Requirement?</h2>
         <p>Tell us what you need and get a free quotation.</p>
         <a href="#enquiry" class="btn">
           Get a Free Quotation &rarr;
         </a>
       </div>
-
     </div>
   </section>
 
@@ -2277,6 +2221,27 @@ Rate us on Google ↗
   <div class="fgrid">
 
     <div class="fl"><img src="images/logo-full.svg" alt="Nishant Enterprises"></div>
+
+    <!-- NE Public Final Design v1 -->
+    <div class="ne-footer-links" role="navigation" aria-label="Website links">
+      <h3>Quick Links</h3>
+      <a href="#/home" data-p="home">Home</a>
+      <a href="#/about" data-p="about">About Us</a>
+      <a href="#/services" data-p="services">Our Services</a>
+      <a href="#/work" data-p="work">Our Work</a>
+      <a href="#/reviews" data-p="reviews">Customer Reviews</a>
+      <a href="#/faq" data-p="faq">FAQ</a>
+      <a href="#/contact" data-p="contact">Contact Us</a>
+    </div>
+    <div class="ne-footer-links" role="navigation" aria-label="Service links">
+      <h3>Services</h3>
+      <a href="#/gate-grill" data-p="gate-grill">Gate &amp; Grill Works</a>
+      <a href="#/tent-decoration" data-p="tent-decoration">Tent House &amp; Decoration</a>
+      <a href="#/tractor-agri" data-p="tractor-agri">Tractor &amp; Agriculture</a>
+      <a href="#/construction-centering" data-p="construction-centering">Construction &amp; Centering</a>
+      <a href="#/diesel-pump" data-p="diesel-pump">Diesel Pump Service</a>
+    </div>
+
 
     <div class="fc">
       <h3>Contact Us</h3>
@@ -2293,7 +2258,7 @@ Rate us on Google ↗
   <div class="fb"><b>Nishant Enterprises</b> &ndash; Agriculture, Construction, Fabrication, Tent &amp; Decoration Services<br>&copy; Nishant Enterprises. All rights reserved.</div>
 </footer>
 
-<a class="wa" href="https://wa.me/919798667967?text=Hello%2C%20I%20would%20like%20to%20know%20the%20rates" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="wa" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" href="https://wa.me/919798667967?text=Hello%2C%20I%20would%20like%20to%20know%20the%20rates" target="_blank" rel="noopener"><span class="ne-wa-icon" aria-hidden="true">💬</span><span class="ne-wa-label">WhatsApp</span></a>
 
 <!-- Number/email dikhane wala popup -->
 <div class="md" id="md">
@@ -2323,6 +2288,7 @@ Rate us on Google ↗
   </div>
 </div>
 
+<script src="public-api.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

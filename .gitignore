@@ -1,3 +1,33 @@
-compress_images.py
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Database backups
+*.dump
+*.backup
+*.sql.gz
+
+# Private keys
+*.key
+*.p12
+*.pfx
+
+# Temporary local files
+/reset-password.html
+compress_images.py
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Neon local configuration
+.neon

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#0b1f4b">
+
+    <title>Admin Dashboard | Nishant Enterprises</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="/images/favicon.svg">
+
+    <link rel="stylesheet" href="./css/admin.css">
+
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <script src="./js/config.js" defer></script>
+    <script src="./js/api.js" defer></script>
+    <script src="./js/session.js" defer></script>
+    <script src="./js/components.js" defer></script>
+    <script src="./js/pages/profile.js" defer></script>
+    <script src="./js/pages/dashboard.js" defer></script>
+    <script src="./js/pages/enquiries.js" defer></script>
+    <script src="./js/pages/bookings.js" defer></script>
+    <script src="./js/pages/customers.js" defer></script>
+    <script src="./js/pages/reviews.js" defer></script>
+    <script src="./js/pages/gallery.js" defer></script>
+    <script src="./js/pages/services.js" defer></script>
+    <script src="./js/pages/settings.js" defer></script>
+    <script src="./js/pages/employees.js" defer></script>
+    <script src="./js/pages/reports.js" defer></script>
+    <script src="./js/pages/activity-logs.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===== SESSION VERIFICATION ===== -->
+
+    <section
+        class="session-gate"
+        id="sessionGate"
+        aria-labelledby="sessionGateTitle"
+    >
+        <div class="session-gate-card">
+
+            <img
+                src="/images/logo-emblem.svg"
+                alt="Nishant Enterprises"
+                class="session-gate-logo"
+                width="64"
+                height="64"
+            >
+
+            <h1 id="sessionGateTitle">
+                Checking your session
+            </h1>
+
+            <p id="sessionGateMessage" role="status">
+                Please wait while we verify your admin access.
+            </p>
+
+            <div
+                class="session-gate-spinner"
+                id="sessionGateSpinner"
+                aria-hidden="true"
+            ></div>
+
+            <noscript>
+                JavaScript is required to open the Admin Panel.
+            </noscript>
+
+            <div class="session-gate-actions">
+
+                <button
+                    type="button"
+                    id="sessionRetry"
+                    class="session-gate-button"
+                    hidden
+                >
+                    Try Again
+                </button>
+
+                <a
+                    href="/admin/"
+                    class="session-gate-link"
+                >
+                    Back to Login
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <div class="admin-layout" id="adminLayout" hidden inert>
+
+        <!-- ===== SIDEBAR ===== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Business Branding -->
+
+            <div class="sidebar-brand">
+
+                <img
+                    src="/images/logo-emblem.svg"
+                    alt=""
+                    class="sidebar-logo"
+                    width="44"
+                    height="44"
+                >
+
+                <div class="brand-information">
+                    <strong>NISHANT ENTERPRISES</strong>
+                    <span>ADMIN PANEL</span>
+                </div>
+
+            </div>
+
+            <!-- Main Navigation -->
+
+            <nav class="sidebar-navigation"
+                 aria-label="Admin navigation">
+
+                <ul class="sidebar-menu">
+
+                    <li>
+                        <a href="#dashboard"
+                           class="nav-link active"
+                           data-page="dashboard"
+                           aria-current="page">
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-group" aria-hidden="true">Business Operations</li>
+
+                    <li>
+                        <a href="#enquiries"
+                           class="nav-link"
+                           data-page="enquiries">
+                            Enquiries
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#bookings"
+                           class="nav-link"
+                           data-page="bookings">
+                            Bookings
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#customers"
+                           class="nav-link"
+                           data-page="customers">
+                            Customers
+                        </a>
+                    </li>
+                    <li class="sidebar-group" aria-hidden="true">Website Management</li>
+
+                    <li>
+                        <a href="#services"
+                           class="nav-link"
+                           data-page="services">
+                            Services
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#gallery"
+                           class="nav-link"
+                           data-page="gallery">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#reviews"
+                           class="nav-link"
+                           data-page="reviews">
+                            Reviews
+                        </a>
+                    </li>
+
+                    <li data-owner-only="true">
+                        <a href="#settings"
+                           class="nav-link"
+                           data-page="settings">
+                            Business Settings
+                        </a>
+                    </li>
+                    <li class="sidebar-group" aria-hidden="true">Administration</li>
+
+                    <li>
+                        <a href="#reports"
+                           class="nav-link"
+                           data-page="reports">
+                            Reports
+                        </a>
+                    </li>
+
+                    <li data-owner-only="true">
+                        <a href="#employees"
+                           class="nav-link"
+                           data-page="employees">
+                            Employee Management
+                        </a>
+                    </li>
+
+                    <li data-owner-only="true">
+                        <a href="#activity-logs"
+                           class="nav-link"
+                           data-page="activity-logs">
+                            Activity Logs
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#profile"
+                           class="nav-link"
+                           data-page="profile">
+                            My Profile
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+
+            <div class="sidebar-footer">
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                    disabled
+                >
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- ===== MOBILE SIDEBAR OVERLAY ===== -->
+
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay"
+            hidden
+        ></div>
+
+        <!-- ===== MAIN WORKSPACE ===== -->
+
+        <div class="admin-main">
+
+            <!-- Top Navigation Bar -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                        hidden
+                    >
+                        &#9776;
+                    </button>
+
+                    <h1 class="page-title" id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <a class="na-site" href="/" target="_blank" rel="noopener noreferrer" aria-label="View Website (opens in a new tab)" title="View Website"><span>View Website</span><span aria-hidden="true">↗</span></a>
+                    <details class="ne-profile-menu" id="profileMenu">
+                    <summary class="profile-summary"
+                         id="profileSummary">
+
+                        <div class="profile-avatar"
+                             id="profileAvatar"
+                             aria-hidden="true">
+                            ?
+                        </div>
+
+                        <div class="profile-information">
+
+                            <strong id="profileName">
+                                Not signed in
+                            </strong>
+
+                            <span id="profileRole">
+                                Session not connected
+                            </span>
+
+                        </div>
+
+                    </summary>
+                    <div class="ne-profile-menu-items">
+                        <a href="#profile">My Profile</a>
+                        <button type="button" id="profilePasswordShortcut">Change Password</button>
+                        
+                        <button type="button" id="profileLogoutShortcut">Logout</button>
+                    </div>
+                    </details>
+
+                </div>
+
+            </header>
+
+            <!-- Main Page Content -->
+
+            <main class="main-content" id="mainContent">
+
+                <div class="development-notice">
+
+                    Authentication verification pending.
+                    Authentication and live data are not connected.
+
+                </div>
+
+                <section
+                    class="page-content"
+                    id="pageContent"
+                    aria-label="Dashboard content"
+                >
+
+                    <div class="page-heading">
+
+                        <h2>Welcome to Nishant Enterprises</h2>
+
+                        <p>
+                            Manage your business from one place.
+                        </p>
+
+                    </div>
+
+                    <div class="content-placeholder">
+
+                        <h3>Dashboard Overview</h3>
+
+                        <p>
+                            Business statistics and management
+                            features will appear here once connected.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Shared Notification Container -->
+
+    <div
+        class="toast-container"
+        id="toastContainer"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+</body>
+
+</html>
