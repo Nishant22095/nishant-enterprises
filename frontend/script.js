@@ -190,34 +190,91 @@ if (initialPage === 'enquiry') {
 }
 }
 
-// ===== Image Paths =====
-
-const IMAGE_ROOT = isMultiPage
-    ? '/images/'
-    : 'images/';
-
-// ===== Our Work Photos =====
+// ===== Cloudinary Gallery Photos =====
 
 const PHOTOS = {
-    gate: Array.from({ length: 12 }, (_, i) =>
-        `${IMAGE_ROOT}gate-grill/gate-${String(i + 1).padStart(2, '0')}.webp`
-    ),
-
-    tent: Array.from({ length: 18 }, (_, i) =>
-        `${IMAGE_ROOT}tent-decoration/tent-${String(i + 1).padStart(2, '0')}.webp`
-    ),
-
-    tractor: Array.from({ length: 18 }, (_, i) =>
-        `${IMAGE_ROOT}tractor-agri/tractor-${String(i + 1).padStart(2, '0')}.webp`
-    ),
-
-    centering: Array.from({ length: 12 }, (_, i) =>
-        `${IMAGE_ROOT}centering/centring-${String(i + 1).padStart(2, '0')}.webp`
-    ),
-
-    pump: Array.from({ length: 12 }, (_, i) =>
-        `${IMAGE_ROOT}diesel-pump/pump-${String(i + 1).padStart(2, '0')}.webp`
-    )
+    "gate": [
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375617/nishant-enterprises/gallery/gate-grill/gate-01.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375618/nishant-enterprises/gallery/gate-grill/gate-02.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375620/nishant-enterprises/gallery/gate-grill/gate-03.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375621/nishant-enterprises/gallery/gate-grill/gate-04.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375623/nishant-enterprises/gallery/gate-grill/gate-05.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375624/nishant-enterprises/gallery/gate-grill/gate-06.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375626/nishant-enterprises/gallery/gate-grill/gate-07.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375627/nishant-enterprises/gallery/gate-grill/gate-08.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375628/nishant-enterprises/gallery/gate-grill/gate-09.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375630/nishant-enterprises/gallery/gate-grill/gate-10.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375631/nishant-enterprises/gallery/gate-grill/gate-11.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375632/nishant-enterprises/gallery/gate-grill/gate-12.webp"
+    ],
+    "tent": [
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375633/nishant-enterprises/gallery/tent-decoration/tent-01.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375635/nishant-enterprises/gallery/tent-decoration/tent-02.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375636/nishant-enterprises/gallery/tent-decoration/tent-03.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375637/nishant-enterprises/gallery/tent-decoration/tent-04.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375638/nishant-enterprises/gallery/tent-decoration/tent-05.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375640/nishant-enterprises/gallery/tent-decoration/tent-06.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375641/nishant-enterprises/gallery/tent-decoration/tent-07.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375642/nishant-enterprises/gallery/tent-decoration/tent-08.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375644/nishant-enterprises/gallery/tent-decoration/tent-09.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375645/nishant-enterprises/gallery/tent-decoration/tent-10.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375646/nishant-enterprises/gallery/tent-decoration/tent-11.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375648/nishant-enterprises/gallery/tent-decoration/tent-12.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375649/nishant-enterprises/gallery/tent-decoration/tent-13.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375650/nishant-enterprises/gallery/tent-decoration/tent-14.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375651/nishant-enterprises/gallery/tent-decoration/tent-15.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375652/nishant-enterprises/gallery/tent-decoration/tent-16.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375653/nishant-enterprises/gallery/tent-decoration/tent-17.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375654/nishant-enterprises/gallery/tent-decoration/tent-18.webp"
+    ],
+    "tractor": [
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375655/nishant-enterprises/gallery/tractor-agri/tractor-01.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375656/nishant-enterprises/gallery/tractor-agri/tractor-02.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375658/nishant-enterprises/gallery/tractor-agri/tractor-03.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375659/nishant-enterprises/gallery/tractor-agri/tractor-04.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375660/nishant-enterprises/gallery/tractor-agri/tractor-05.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375661/nishant-enterprises/gallery/tractor-agri/tractor-06.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375663/nishant-enterprises/gallery/tractor-agri/tractor-07.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375664/nishant-enterprises/gallery/tractor-agri/tractor-08.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375665/nishant-enterprises/gallery/tractor-agri/tractor-09.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375666/nishant-enterprises/gallery/tractor-agri/tractor-10.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375667/nishant-enterprises/gallery/tractor-agri/tractor-11.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375668/nishant-enterprises/gallery/tractor-agri/tractor-12.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375669/nishant-enterprises/gallery/tractor-agri/tractor-13.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375671/nishant-enterprises/gallery/tractor-agri/tractor-14.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375672/nishant-enterprises/gallery/tractor-agri/tractor-15.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375673/nishant-enterprises/gallery/tractor-agri/tractor-16.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375675/nishant-enterprises/gallery/tractor-agri/tractor-17.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375676/nishant-enterprises/gallery/tractor-agri/tractor-18.webp"
+    ],
+    "centering": [
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375678/nishant-enterprises/gallery/centering/centring-01.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375679/nishant-enterprises/gallery/centering/centring-02.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375680/nishant-enterprises/gallery/centering/centring-03.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375682/nishant-enterprises/gallery/centering/centring-04.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375683/nishant-enterprises/gallery/centering/centring-05.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375684/nishant-enterprises/gallery/centering/centring-06.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375686/nishant-enterprises/gallery/centering/centring-07.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375687/nishant-enterprises/gallery/centering/centring-08.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375688/nishant-enterprises/gallery/centering/centring-09.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375690/nishant-enterprises/gallery/centering/centring-10.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375691/nishant-enterprises/gallery/centering/centring-11.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375692/nishant-enterprises/gallery/centering/centring-12.webp"
+    ],
+    "pump": [
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375694/nishant-enterprises/gallery/diesel-pump/pump-01.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375696/nishant-enterprises/gallery/diesel-pump/pump-02.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375698/nishant-enterprises/gallery/diesel-pump/pump-03.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375699/nishant-enterprises/gallery/diesel-pump/pump-04.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375701/nishant-enterprises/gallery/diesel-pump/pump-05.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375703/nishant-enterprises/gallery/diesel-pump/pump-06.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375704/nishant-enterprises/gallery/diesel-pump/pump-07.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375705/nishant-enterprises/gallery/diesel-pump/pump-08.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375707/nishant-enterprises/gallery/diesel-pump/pump-09.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375709/nishant-enterprises/gallery/diesel-pump/pump-10.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375710/nishant-enterprises/gallery/diesel-pump/pump-11.webp",
+        "https://res.cloudinary.com/fxzcohr0/image/upload/v1798375711/nishant-enterprises/gallery/diesel-pump/pump-12.webp"
+    ]
 };
 
 // ===== Service Names =====
